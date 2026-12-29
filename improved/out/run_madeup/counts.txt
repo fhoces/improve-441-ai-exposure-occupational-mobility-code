@@ -1,0 +1,13 @@
+median_AIOE	-0.12965911150051715
+median_THETA	0.5278818832785672
+isco_codes_LE_HELC_HEHC	60/32/28
+records	209525
+records_in_sample	90014
+records_soc_not_in_crosswalk	0
+records_isco_without_score	0
+adjacent_pairs	153591
+pairs_in_sample_with_category	64259
+switches	7688
+switches_education_missing	59
+MAIN_college_HELC_to_HEHC	0.334615
+MAIN_n_switches_college_from_HELC	1040

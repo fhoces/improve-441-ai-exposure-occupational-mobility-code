@@ -1,0 +1,8 @@
+unchanged code: all tests pass
+caught	P2 age filter dropped	8 checks failed (3 on the large file): T1 hand College/HELC/HEHC; T1 hand College/HELC/HELC
+caught	P3 pairs linked on household only	23 checks failed (18 on the large file): T1 hand College/HELC/HEHC; T1 hand College/HELC/HELC
+caught	P4 shares over all workers of the from-group	21 checks failed (18 on the large file): T1 hand College/HELC/HEHC; T1 hand College/HELC/HELC
+caught	P5 cut at the mean, not the median	5 checks failed (0 on the large file): T1 hand College/HELC/HEHC; T1 hand College/HELC/HELC
+caught	P6 education taken at t	4 checks failed (0 on the large file): T1 hand College/HELC/HEHC; T1 hand College/HELC/HELC
+caught	P7 switch on SOC 2010, not ISCO-08	16 checks failed (12 on the large file): T1 hand College/HELC/HEHC; T1 hand College/HELC/HELC
+all planted errors caught

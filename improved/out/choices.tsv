@@ -1,0 +1,14 @@
+switch	value	other options	place in the paper	why
+person_id	HSERIALP, PERSNO	any list of id columns	p.6: one identifier over five quarters, variable not named	LFS household serial plus person number
+employment_column, employed_codes	ILODEFR = 1	other codes	p.6: employed in the reference period	ILO definition, standard LFS coding
+age_min, age_max	16, 64	any	p.6	stated
+age_rule	both	from	p.6 (sample rule), not said for pairs	each record of a pair must be in the stated sample
+occ_column	SOC10M	SOC2KM for quarters coded in SOC 2000	p.7: SOC converted to ISCO-08 with crosswalks	2010 quarters may need SOC 2000; not stated
+soc_to_isco	lowest	first	p.7: "using crosswalks", rule not stated	a SOC code with several ISCO-08 codes takes one
+education_columns, college_codes	HIQUL15D, HIQUL11D, HIQUALD8; code 1	other codes	p.9 Table 1, Figure 2 "College"; journal Table: "Some College" apart from "College/Degree"	degree or equivalent only
+education_quarter	from	to	Figure 2 note: conditional on worker education level	measured at the quarter before the switch
+weights	none	a weight column such as PWT18 or LGWT	no weight named for the UK	unweighted counts
+median_over	codes	none written	p.7; journal: median "across all 4-digit ISCO-08 occupations"	stated in the journal version
+median_rule	strict_above	none	p.7 "above the median"	ties go to the low side
+first_quarter, last_quarter	2010Q1, 2019Q4	any	p.6	stated
+missing codes	negative values and blanks are missing	none	not stated	LFS convention (-8 no answer, -9 does not apply)

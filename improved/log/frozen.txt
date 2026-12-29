@@ -1,0 +1,101 @@
+FROZEN NOTE, study 441, "Exposure to Artificial Intelligence and Occupational Mobility: A Cross-Country Analysis"
+(M. Cazzaniga, C. Pizzinelli, E. Rockall, M. M. Tavares, IMF Working Paper WP/24/116, June 2024; the version scored).
+Written Mon Dec 28 19:47:08 PST 2026, before any code was written or run. No result of ours exists yet.
+
+VERSIONS OF THE PAPER USED
+ The IMF working paper WP/24/116 (52 pages), and the RePEc IDEAS listing (abstract only). The 2025 journal version (Economia LACEA Journal 24(1), DOI 10.31389/eco.451) was read for the data
+ section and Table 9 only.
+
+SEARCH FOR MATERIALS (28 December 2026)
+ gh search repos, two queries (title words with Brazil; AI exposure occupational mobility UK Brazil): 0 results.
+ DataCite: 0 candidates. The intake of 19 December searched the IMF pages, the journal page,
+ GitHub, Zenodo, OSF and Dataverse: nothing. No package of the authors exists.
+
+GATE FOR THE BRAZIL ROUTE (route 2) AND WHY IT FAILS
+ Target that would have carried the level: Figure 2(b), Brazil, College, "from HE LC", bar "to HE HC", read from the chart
+ at about 0.39 (UK panel (a), the same bar: about 0.34).
+ 1. Downloads: IBGE PNAD Continua quarterly microdata, 2012Q1 to 2019Q4 = 32 files of about 215 to 219 MB each
+    (ftp.ibge.gov.br listing of 28 December 2026; PNADC_012019_20250815.zip is 229,480,863 bytes), about 7 GB in all,
+    above the 3 GB cap of this build. The files now served are the release of 15 August 2025 (one of March 2026), not the
+    release of the paper's time.
+ 2. Classification: the potential complementarity index of Pizzinelli et al. (2023) is not public (no file of scores by
+    occupation; improvement 265 of the census project rebuilt it from O*NET and missed the printed values at the
+    lowest, median and highest points). The step that makes the main number needs it to split HE into HC and LC.
+ 3. The Brazil panel also needs the Ribas and Soares (2008) person matching as implemented by DataZoom (stated, public).
+ Points 1 and 2 each stop the route. No runner-up of the paper runs without the complementarity split: Figures 1 to 3,
+ Tables 8 to 10 all use the three categories. Table 6 and 7 (switching rates) need no AI index and are not about AI.
+ The UK Labour Force Survey is behind a UK Data Service registration (sign-in): stopped at the gate.
+ So: route 3, code from the paper for the UK chain, tested on made-up files. Level sought: 4, marks "our code, never run
+ on the authors' data".
+
+MAIN NUMBER AND ITS PLACE (for whoever runs the code on the UK LFS; not compared here)
+ Figure 2(a), UK, College, from HELC, to HEHC: about 0.34, read from the chart (page 19 of the working paper). The other
+ two bars of that group: to HELC about 0.59, to LE about 0.07. Match rule for a future run on the real data, not used here:
+ within 4 percent in levels and the same direction; AND, because a value read from a chart has two digits, it must round
+ to 0.34. Both conditions hold together.
+ No printed target goes in code/. Made-up data never give a number of the paper.
+
+INPUTS (none downloaded in this build)
+ a. UK Labour Force Survey, quarterly person files 2010Q1 to 2019Q4, End User Licence, UK Data Service (registration).
+    The paper says the LFS is public in a panel layout, with one identifier per person over five quarters. Which UKDS series (quarterly files or the longitudinal datasets) is not stated. The code reads a
+    long person-quarter layout: one tab-delimited file per quarter, columns named as in the LFS (settings file).
+ b. Exposure index AIOE, Felten, Raj and Seamans (2021), public (github.com/AIOE-Data/AIOE), at US SOC 2010; it must be
+    brought to ISCO-08 4-digit. The authors' ISCO-08 version is not published.
+ c. Complementarity index, Pizzinelli et al. (2023), by ISCO-08 4-digit: not public.
+ d. A crosswalk from UK SOC 2010 to ISCO-08 4-digit ("using crosswalks", page 7; which one is not stated).
+ The code takes b and c as one file of scores by ISCO-08 4-digit code (columns ISCO08, AIOE, THETA) and d as one file
+ (columns SOC2010, ISCO08).
+
+STEPS (paper pages 6 to 8, 13 to 19)
+ S1 Category of each ISCO-08 code: high exposure if AIOE above the median AIOE across all 4-digit ISCO-08 codes
+    (unweighted; the journal version says "the median value of each indicator across all 4-digit ISCO-08 occupations");
+    high complementarity if THETA above the median THETA across the same codes. LE = not high exposure. HEHC = high
+    exposure and high complementarity. HELC = high exposure and not high complementarity. "Above" is strict.
+ S2 Person-quarter records: keep age 16 to 64 and employed (ILO definition) in the quarter.
+ S3 Pairs of adjacent quarters (t-1, t) for the same person, both records kept by S2, occupation coded in both.
+ S4 Occupation switch: ISCO-08 4-digit code at t differs from the code at t-1.
+ S5 Shares: among switchers with education e and category c at t-1, the share whose category at t is k. The three k
+    add up to one (Figure 2 note). Main number: e = college, c = HELC, k = HEHC.
+
+CHOICES THE PAPER LEAVES OPEN (switch name in code/settings.json = option chosen; why)
+ C1 person_id = HSERIALP plus PERSNO. The paper says one identifier over five quarters; the name of that variable in the
+    UKDS files is not given. Switch: the list of id columns.
+ C2 employed = ILODEFR equal to 1 (ILO in employment). Standard LFS coding.
+ C3 occupation column = SOC10M (SOC 2010 of the main job). Quarters of 2010 may carry SOC 2000 only (SOC2KM); the paper
+    does not say how they were handled. A quarter without the column stops the run with a message; switch occ_column.
+ C4 soc_to_isco = "lowest": a SOC code with several ISCO-08 codes in the crosswalk takes the lowest ISCO code. Other
+    option "first" (order of the crosswalk file). Not stated in the paper.
+ C5 college = highest qualification "Degree or equivalent" (code 1 of the derived highest qualification, HIQUL15D from
+    2015, HIQUL11D 2011 to 2014, HIQUALD8 before). The journal's UK table separates "Some College" from "College/Degree",
+    so "Higher education" below degree counts as non-college. Switch: education column per quarter and the codes.
+ C6 education_quarter = "from": education measured at t-1.
+ C7 age_rule = "both": age 16 to 64 in both quarters (each record must be in the sample of S2). Option "from".
+ C8 weights = "none": counts unweighted. The paper names no weight for the UK (the UK table note speaks of clustering
+    only). Option: a weight column at t-1 (for example PWT18, or LGWT for the longitudinal files).
+ C9 missing codes: negative values (-8 no answer, -9 does not apply) and blanks are missing. A pair with a missing
+    occupation is dropped (S3); a pair with missing education is dropped from S5 and counted.
+ C10 period = every adjacent pair from (2010Q1, 2010Q2) to (2019Q3, 2019Q4), pooled.
+ C11 median_rule = strict "above"; ties at the median go to the low side.
+
+TESTS THAT MUST FAIL WHEN AN ERROR IS PLANTED (test/planted.py applies each to a copy of the code)
+ P1 wrong filter: the employment filter is dropped (unemployed records with an occupation code enter).
+ P2 wrong filter: the age filter is dropped.
+ P3 wrong merge key: pairs linked on HSERIALP only (household, not person).
+ P4 wrong aggregation: shares divided by all workers of the from-category (switchers and stayers), as in annex Figure B.1.
+ P5 wrong median: the median taken over employment rather than over ISCO codes.
+ P6 wrong quarter: education and category taken at t instead of t-1.
+ The tests: a small hand-made file with every share known exactly; a large made-up file drawn from planted transition
+ probabilities, recovered within sampling error; output shares add up to one in every group.
+
+WHAT HAD BEEN SEEN OF THE RESULT BEFORE THIS NOTE
+ Only the printed chart (Figure 2) and the score's reading of 0.34 for the UK. No run of ours on any data.
+
+ADDED Mon Dec 28 19:54:33 PST 2026, after the code and tests were written (no real data run; nothing of the paper's numbers was compared):
+ - P1 (employment filter dropped) is not planted. In files laid out like the LFS the occupation of the main job is blank
+   (-9) for anyone not in employment, so dropping the filter changes nothing; a test of it could not fail.
+ - P5 is planted as "cut at the mean, not the median" (across ISCO-08 codes) instead of "median over employment": the cut
+   is made before any LFS file is read, so an employment-weighted median would need a restructured program. Both are
+   wrong cuts of the same step.
+ - P7 added: switch defined on UK SOC 2010 codes instead of ISCO-08 codes (the paper: switches "at the 4-digit ISCO-08").
+
+PUBLIC COPY: the names of two internal text files and of one internal search script were taken out of the first lines, and a quoted sentence of the paper under INPUTS is given in our words. Nothing else differs from the note as written.

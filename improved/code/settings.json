@@ -1,0 +1,23 @@
+{
+  "_note": "Every open choice of the build, with its place in the paper (IMF WP/24/116). See log/frozen.txt and out/choices.tsv.",
+  "lfs_file_regex": "lfsp_(jm|aj|js|od)(\\d\\d)_eul\\.tab$",
+  "season_to_quarter": {"jm": 1, "aj": 2, "js": 3, "od": 4},
+  "first_quarter": "2010Q1",
+  "last_quarter": "2019Q4",
+  "person_id": ["HSERIALP", "PERSNO"],
+  "age_column": "AGE",
+  "age_min": 16,
+  "age_max": 64,
+  "age_rule": "both",
+  "employment_column": "ILODEFR",
+  "employed_codes": [1],
+  "occ_column": "SOC10M",
+  "education_columns": ["HIQUL15D", "HIQUL11D", "HIQUALD8"],
+  "college_codes": [1],
+  "education_quarter": "from",
+  "weights": "none",
+  "weight_column": "PWT18",
+  "soc_to_isco": "lowest",
+  "median_over": "codes",
+  "median_rule": "strict_above"
+}

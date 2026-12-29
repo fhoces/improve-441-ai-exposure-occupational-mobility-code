@@ -1,0 +1,49 @@
+Checks of the build, Mon Dec 28 19:56:31 PST 2026. All on made-up files; no real data and no number of the paper.
+
+test/test_all.py (pairs: ours, expected):
+passed	T1 hand College/HELC/HEHC	ours=0.5	expected=0.5
+passed	T1 hand College/HELC/HELC	ours=0.25	expected=0.25
+passed	T1 hand College/HELC/LE	ours=0.25	expected=0.25
+passed	T1 hand No College/HELC/LE	ours=1.0	expected=1.0
+passed	T1 hand No College/LE/LE	ours=0.5	expected=0.5
+passed	T1 hand No College/LE/HELC	ours=0.5	expected=0.5
+passed	T1 hand No College/HEHC/LE	ours=1.0	expected=1.0
+passed	T1 hand College from HEHC and LE have no switch (blank)	ours=0	expected=0
+passed	T1 hand pairs kept	ours=11	expected=11
+passed	T1 hand switches	ours=9	expected=9
+passed	T1 hand switches without education	ours=1	expected=1
+passed	T1 hand categories of the 8 codes	ours=8	expected=8
+passed	T2 big College/HEHC/HEHC (n=1180, 4 SE=0.055)	ours=0.678	expected=0.67
+passed	T2 big College/HEHC/HELC (n=1180, 4 SE=0.052)	ours=0.2627	expected=0.27
+passed	T2 big College/HEHC/LE (n=1180, 4 SE=0.028)	ours=0.0593	expected=0.06
+passed	T2 big College/HELC/HEHC (n=1040, 4 SE=0.059)	ours=0.3346	expected=0.34
+passed	T2 big College/HELC/HELC (n=1040, 4 SE=0.061)	ours=0.5885	expected=0.59
+passed	T2 big College/HELC/LE (n=1040, 4 SE=0.032)	ours=0.0769	expected=0.07
+passed	T2 big College/LE/HEHC (n=972, 4 SE=0.060)	ours=0.3282	expected=0.32
+passed	T2 big College/LE/HELC (n=972, 4 SE=0.058)	ours=0.2716	expected=0.28
+passed	T2 big College/LE/LE (n=972, 4 SE=0.063)	ours=0.4002	expected=0.4
+passed	T2 big No College/HEHC/HEHC (n=747, 4 SE=0.073)	ours=0.5087	expected=0.5
+passed	T2 big No College/HEHC/HELC (n=747, 4 SE=0.066)	ours=0.2503	expected=0.28
+passed	T2 big No College/HEHC/LE (n=747, 4 SE=0.061)	ours=0.241	expected=0.22
+passed	T2 big No College/HELC/HEHC (n=1297, 4 SE=0.046)	ours=0.2498	expected=0.22
+passed	T2 big No College/HELC/HELC (n=1297, 4 SE=0.054)	ours=0.5821	expected=0.61
+passed	T2 big No College/HELC/LE (n=1297, 4 SE=0.042)	ours=0.1681	expected=0.17
+passed	T2 big No College/LE/HEHC (n=2393, 4 SE=0.031)	ours=0.1743	expected=0.17
+passed	T2 big No College/LE/HELC (n=2393, 4 SE=0.030)	ours=0.1613	expected=0.16
+passed	T2 big No College/LE/LE (n=2393, 4 SE=0.038)	ours=0.6644	expected=0.67
+passed	T2 big shares add up to one in each group	ours=1.0	expected=1.0
+passed	T3 missing input stops	ours=1	expected=nonzero, message 'input missing'
+32 of 32 checks passed
+
+test/planted.py (each error planted in a copy of code/):
+unchanged code: all tests pass
+caught	P2 age filter dropped	8 checks failed (3 on the large file): T1 hand College/HELC/HEHC; T1 hand College/HELC/HELC
+caught	P3 pairs linked on household only	23 checks failed (18 on the large file): T1 hand College/HELC/HEHC; T1 hand College/HELC/HELC
+caught	P4 shares over all workers of the from-group	21 checks failed (18 on the large file): T1 hand College/HELC/HEHC; T1 hand College/HELC/HELC
+caught	P5 cut at the mean, not the median	5 checks failed (0 on the large file): T1 hand College/HELC/HEHC; T1 hand College/HELC/HELC
+caught	P6 education taken at t	4 checks failed (0 on the large file): T1 hand College/HELC/HEHC; T1 hand College/HELC/HELC
+caught	P7 switch on SOC 2010, not ISCO-08	16 checks failed (12 on the large file): T1 hand College/HELC/HEHC; T1 hand College/HELC/HELC
+all planted errors caught
+
+Clean copy in mktemp -d, same seed: shares.csv, figure1_shares.csv, counts.txt, categories.csv identical (cmp).
+Main number on the real data: not computed (UK LFS behind a UK Data Service registration; complementarity index not public).
