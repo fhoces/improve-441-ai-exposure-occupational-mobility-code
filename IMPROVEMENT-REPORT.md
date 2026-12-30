@@ -5,14 +5,14 @@
 | Study | Exposure to Artificial Intelligence and Occupational Mobility: A Cross-Country Analysis |
 | Authors | Mauro Cazzaniga, Carlo Pizzinelli, Emma Rockall and Marina M. Tavares, 2024 |
 | Version used | IMF Working Paper WP/24/116, June 2024, https://doi.org/10.5089/9798400278631.001. The 2025 journal version (Economía LACEA Journal 24(1), https://doi.org/10.31389/eco.451) was read for the data section only |
-| Census score before | 3 of 7: method described with no materials; the surveys are public, the authors published no code, data or result file |
-| Census score after | 4 of 7: code for the UK chain now exists; it cannot run here, because the UK Labour Force Survey needs a registration and the complementarity index of the authors is not public; mark "our code, never run on the authors' data" |
+| Census score before | 2 of 6: method described with no materials; the surveys are public, the authors published no code, data or result file |
+| Census score after | 3 of 6: code for the UK chain now exists; it cannot run here, because the UK Labour Force Survey needs a registration and the complementarity index of the authors is not public; mark "our code, never run on the authors' data" |
 | Date | 28 December 2026 |
 | Done by | Opus 5.5 (search, code and tests; a second check by a new agent), under the census project's improvement protocol |
 | Cost | 4.85 dollars at API list prices: 2.53 for the searches, the code and its checks and 2.32 for the second check and this repository |
 
 ## 1. Summary
-The paper describes how it sorts occupations into three groups (low exposure to AI; high exposure with high complementarity; high exposure with low complementarity) and how it counts workers who switch occupation between two quarters, but the authors published no code and no data. This improvement adds Python code, written from the paper, for the UK panel of Figure 2: among college-educated workers who switch out of a highly exposed job with low complementarity, the share who move to a highly exposed job with high complementarity (about 0.34, read from the chart). **It has no result: it has never been run on the Labour Force Survey, and the made-up files it was tested on give no number of the paper.** The score moves from 3 to 4 because the code now exists, and for no other reason.
+The paper describes how it sorts occupations into three groups (low exposure to AI; high exposure with high complementarity; high exposure with low complementarity) and how it counts workers who switch occupation between two quarters, but the authors published no code and no data. This improvement adds Python code, written from the paper, for the UK panel of Figure 2: among college-educated workers who switch out of a highly exposed job with low complementarity, the share who move to a highly exposed job with high complementarity (about 0.34, read from the chart). **It has no result: it has never been run on the Labour Force Survey, and the made-up files it was tested on give no number of the paper.** The score moves from 2 to 3 because the code now exists, and for no other reason.
 
 ## 2. What the authors published
 The paper and its journal version only. No code, no data, no table of scores by occupation, no data statement. Places searched: on 19 December 2026 the IMF pages of the paper, the journal page and its online annex, GitHub, Zenodo, OSF and Harvard Dataverse (nothing); on 28 December 2026 two GitHub searches and the DataCite index, which covers openICPSR, Harvard Dataverse, ICPSR and Zenodo (nothing).
